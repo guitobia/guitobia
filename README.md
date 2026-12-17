@@ -1,31 +1,38 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Guilherme%20Tobia&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Engenharia%20de%20Software%20%E2%80%A2%20Crawlers%20%26%20RPA&descAlignY=58&descSize=18" alt="Guilherme Tobia" />
+<!-- Gerado por profile/render.mjs: edite profile/config.json, não este arquivo. -->
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="GUITOBIA: Estudante de Engenharia de Software · Crawlers &amp; RPA"></picture>
+</p>
 
-<div align="center">
-  <a href="https://github.com/guitobia">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=4FC3F7&center=true&vCenter=true&width=600&lines=Ol%C3%A1!+Eu+sou+o+Guilherme+%F0%9F%91%8B;Estudante+de+Engenharia+de+Software;Automa%C3%A7%C3%A3o+com+Crawlers+e+RPA+%F0%9F%A4%96;Sempre+aprendendo+algo+novo+%F0%9F%9A%80" alt="Typing SVG" />
-  </a>
-</div>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Sobre mim em formato git log: Construindo crawlers e automações RPA; Cursando Engenharia de Software; Publiquei o site CasasArq; Primeiro commit no GitHub"></picture>
+</p>
 
-## 🧑‍💻 Sobre mim
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, TypeScript, JavaScript, Java, PHP, MySQL, AWS, Selenium, HTML, CSS, Git, GitHub"></picture>
+</p>
 
-- 🎓 Cursando **Engenharia de Software**
-- 🕷️ Trabalho com **automação**: crawlers, scraping e RPA
-- 🌱 Sempre estudando e testando coisas novas
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 7 commits, 19 PRs, 20 issues, 0 estrelas, 3 repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Linguagens: CSS, HTML, JavaScript"></picture>
+</p>
 
-## 🛠️ Tecnologias
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="13 contribuições no último ano"></picture>
+</p>
 
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=py,ts,js,java,php,mysql,aws,html,css&perline=9" alt="Tecnologias" />
-</div>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projetos"></picture>
+</p>
 
-## 🐍 Minhas contribuições
+<p align="center">
+<a href="https://github.com/guitobia/-sCasasArq-ACA-"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="CasasArq: Site de arquitetura feito com HTML e CSS."></picture></a>
+<a href="https://github.com/guitobia/Jogo-do-N-mero-Secreto"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="Jogo do Número Secreto: Jogo no navegador para adivinhar um número."></picture></a>
+</p>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/guitobia/guitobia/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/guitobia/guitobia/output/github-snake.svg" />
-    <img alt="Cobrinha comendo o gráfico de contribuições" src="https://raw.githubusercontent.com/guitobia/guitobia/output/github-snake.svg" />
-  </picture>
-</div>
+<p align="center">
+<a href="https://github.com/guitobia"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="23%" alt="GitHub"></picture></a>
+</p>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" alt="" />
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main: Everything up-to-date"></picture>
+</p>
