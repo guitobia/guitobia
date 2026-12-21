@@ -285,36 +285,38 @@ function languages(c) {
 }
 
 function streak(c) {
-  const H = 352, cal = data.calendar ?? [];
+  const cal = data.calendar ?? [];
   const { longest, current } = streaks(cal);
   const startDow = cal.length ? new Date(cal[0].date + 'T00:00:00Z').getUTCDay() : 0;
   const pos = (i) => [Math.floor((i + startDow) / 7), (i + startDow) % 7];
-  const P = 14, x0 = 40, y0 = 160;
-  let out = c.head(W, 6, 'Contribuições', 'último ano') + c.sampleLabel(W), months = '', lastM = -1;
+  // Gráfico na largura toda do cartão; os números ficam numa linha acima dele
+  const weeks = Math.max(1, Math.ceil((cal.length + startDow) / 7));
+  const P = Math.min(22, (W - 80) / weeks), S = r(P * 0.78), x0 = 40, y0 = 268, H = y0 + 7 * P + 62;
+  let out = c.head(W, 6, 'Contribuições', 'último ano') + c.sampleLabel(W), months = '', lastW = -9, lastM = -1;
   cal.forEach((d, i) => {
     const [w, dow] = pos(i), m = new Date(d.date + 'T00:00:00Z').getUTCMonth();
-    if (dow === 0 && m !== lastM && w < 52) { months += c.text(x0 + w * P, y0 - 14, MONTHS[m], { size: 12, fill: T.sub }); lastM = m; }
-    out += c.dot(x0 + w * P, y0 + dow * P, 11, T.dots[d.level], c.a('pop', 0.3 + w * 0.02));
+    if (dow === 0 && m !== lastM && w - lastW >= 3) { months += c.text(x0 + w * P, y0 - 14, MONTHS[m], { size: 13, fill: T.sub }); lastM = m; lastW = w; }
+    out += c.dot(x0 + w * P, y0 + dow * P, S, T.dots[d.level], c.a('pop', 0.3 + w * 0.02));
   });
   // A maior sequência acende um dia por vez
   const step = longest.len ? Math.min(0.15, 4 / longest.len) : 0;
   for (let i = longest.from ?? 0, k = 0; longest.len && i <= longest.to; i++, k++) {
     const [w, dow] = pos(i);
-    out += c.dot(x0 + w * P - 1.5, y0 + dow * P - 1.5, 14, T.dots[4], c.a('lit', k * step));
+    out += c.dot(x0 + w * P - 2, y0 + dow * P - 2, S + 4, T.dots[4], c.a('lit', k * step));
   }
-  out += months + c.text(x0, y0 + 7 * P + 30, 'menos', { size: 12, fill: T.sub }) +
-    T.dots.map((s, i) => c.dot(x0 + 50 + i * 15, y0 + 7 * P + 20, 11, s)).join('') +
-    c.text(x0 + 50 + 5 * 15 + 6, y0 + 7 * P + 30, 'mais', { size: 12, fill: T.sub });
+  const ly = y0 + 7 * P + 26;
+  out += months + c.text(W - 40 - 5 * 20 - 52, ly + 4, 'menos', { size: 13, fill: T.sub, anchor: 'end' }) +
+    T.dots.map((s, i) => c.dot(W - 40 - 5 * 20 - 40 + i * 20, ly - 10, 14, s)).join('') +
+    c.text(W - 40, ly + 4, 'mais', { size: 13, fill: T.sub, anchor: 'end' });
   const range = (s) => (s.len ? (s.from === s.to ? fmtDate(cal[s.from].date) : `${fmtDate(cal[s.from].date)} – ${fmtDate(cal[s.to].date)}`) : '—');
   const days = (n) => `${n} ${n === 1 ? 'dia' : 'dias'}`;
-  const X = 850;
-  out += `<g${c.a('fade', 0.5)}>` + c.text(X, 198, fmtNum(data.totalContributions ?? 0), { font: 'serif', size: 56, weight: 600, fill: ACCENT }) +
-    c.text(X, 224, 'contribuições no último ano', { size: 13, fill: T.sub }) + '</g>' +
-    `<g${c.a('fade', 0.8)}>` + c.text(X, 266, days(current.len), { font: 'serif', size: 24, weight: 600 }) +
-    c.text(X, 286, `sequência atual · ${range(current)}`, { size: 12, fill: T.sub }) + '</g>' +
-    `<g${c.a('fade', 1.1)}>` + c.text(X, 320, days(longest.len), { font: 'serif', size: 24, weight: 600 }) +
-    c.text(X, 340, `maior sequência · ${range(longest)}`, { size: 12, fill: T.sub }) + '</g>';
-  return [W, H, out];
+  out += `<g${c.a('fade', 0.5)}>` + c.text(40, 192, fmtNum(data.totalContributions ?? 0), { font: 'serif', size: 64, weight: 600, fill: ACCENT }) +
+    c.text(40, 220, 'contribuições no último ano', { size: 13, fill: T.sub }) + '</g>' +
+    `<g${c.a('fade', 0.8)}>` + c.text(460, 178, days(current.len), { font: 'serif', size: 32, weight: 600 }) +
+    c.text(460, 204, `sequência atual · ${range(current)}`, { size: 13, fill: T.sub }) + '</g>' +
+    `<g${c.a('fade', 1.1)}>` + c.text(860, 178, days(longest.len), { font: 'serif', size: 32, weight: 600 }) +
+    c.text(860, 204, `maior sequência · ${range(longest)}`, { size: 13, fill: T.sub }) + '</g>';
+  return [W, r(H), out];
 }
 
 function projectsTitle(c) {
