@@ -132,6 +132,7 @@ const LINE_ICONS = {
   mail: 'M3 6h18v12H3z M3 7l9 6 9-6',
   linkedin: 'M4 4h16v16H4z M8 11v5 M8 8v.01 M12 16v-5 M12 13.5a2.5 2.5 0 0 1 5 0V16',
   code: 'M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 5l-4 14',
+  java: 'M5 11h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 12h1.5a2.5 2.5 0 0 1 0 5H16 M3 22h15 M8 3c-1 1.5 1 2.5 0 4.5 M11.5 3c-1 1.5 1 2.5 0 4.5',
 };
 function icon(slug, x, y, size, fill) {
   const s = si['si' + slug.charAt(0).toUpperCase() + slug.slice(1)];
@@ -230,7 +231,8 @@ function stats(c) {
   const base = 330, H = 392;
   // Commits: a API pública não vê os privados; o work.json (gerado com seu token) vê
   const commits = Math.max(data.commits, WORK?.totals?.commits ?? 0);
-  const items = [['commits', commits], ['PRs', data.prs], ['issues', data.issues], ['estrelas', data.stars], ['repos', data.repos]];
+  const prs = Math.max(data.prs, WORK?.totals?.prs ?? 0);
+  const items = [['commits', commits], ['PRs', prs], ['issues', Math.max(data.issues, WORK?.totals?.issues ?? 0)], ['estrelas', data.stars], ['repos', data.repos]];
   let out = c.head(HALF, 3, 'Números') + c.sampleLabel(HALF);
   items.forEach(([label, n], i) => {
     // Escala log: números pequenos ainda viram pelo menos uma fileira
@@ -306,9 +308,11 @@ function streak(c) {
 }
 
 function projectsTitle(c) {
-  return [W, 128, c.head(W, 6, 'Projetos', `${cfg.projects.length} públicos`)];
+  return [W, 128, c.head(W, 6, 'Projetos', `${cfg.projects.length} ${cfg.projects.length === 1 ? 'público' : 'públicos'}`)];
 }
 
+// Um projeto sozinho ocupa a largura toda; dois ou mais dividem a linha
+const SOLO = cfg.projects.length === 1;
 function project(p) {
   return (c) => {
     let out = `<g${c.a('rise', 0.1)}>` + c.text(40, 62, p.name, { font: 'serif', size: 28, weight: 600, fill: ACCENT }) + '</g>';
@@ -323,7 +327,7 @@ function project(p) {
         c.text(x + w / 2, 169, tag, { size: 13, anchor: 'middle' }) + '</g>';
       x += w + 10;
     });
-    return [HALF, 212, out];
+    return [SOLO ? W : HALF, 212, out];
   };
 }
 
@@ -358,11 +362,11 @@ function sampleData() {
 const cards = [
   ...(WORK?.repos.length ? [{ id: 'repos', draw: worked, alt: 'Onde mais trabalho: ' + WORK.repos.map((x) => `${x.name ?? 'privado'} (${x.language}, ${x.contributions})`).join('; ') }] : []),
   { id: 'stack', draw: stack, alt: 'Ferramentas: ' + cfg.stack.map((s) => s.name).join(', ') },
-  { id: 'stats', draw: stats, alt: `Números: ${Math.max(data.commits, WORK?.totals?.commits ?? 0)} commits, ${data.prs} PRs, ${data.issues} issues, ${data.stars} estrelas, ${data.repos} repos`, half: true },
+  { id: 'stats', draw: stats, alt: `Números: ${Math.max(data.commits, WORK?.totals?.commits ?? 0)} commits, ${Math.max(data.prs, WORK?.totals?.prs ?? 0)} PRs, ${Math.max(data.issues, WORK?.totals?.issues ?? 0)} issues, ${data.stars} estrelas, ${data.repos} repos`, half: true },
   { id: 'languages', draw: languages, alt: 'Linguagens: ' + (WORK?.languages ?? data.languages ?? []).slice(0, 5).map((l) => l.name).join(', '), half: true },
   { id: 'streak', draw: streak, alt: `${data.totalContributions} contribuições no último ano`, cycle: 14 },
   { id: 'projects', draw: projectsTitle, alt: 'Projetos' },
-  ...cfg.projects.map((p, i) => ({ id: `project-${i + 1}`, draw: project(p), alt: `${p.name}: ${p.description}`, href: p.url, half: true })),
+  ...cfg.projects.map((p, i) => ({ id: `project-${i + 1}`, draw: project(p), alt: `${p.name}: ${p.description}`, href: p.url, half: !SOLO })),
   ...cfg.links.map((l, i) => ({ id: `link-${i + 1}`, draw: link(l), alt: l.label, href: l.url, button: true })),
   { id: 'footer', draw: footer, alt: 'Obrigado pela visita' },
 ];

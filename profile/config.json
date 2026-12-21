@@ -15,7 +15,7 @@
     },
     {
       "name": "Java",
-      "icon": "openjdk"
+      "icon": "java"
     },
     {
       "name": "PHP",
@@ -52,23 +52,13 @@
   ],
   "projects": [
     {
-      "name": "CasasArq",
-      "url": "https://github.com/guitobia/-sCasasArq-ACA-",
-      "description": "Site de arquitetura feito com HTML e CSS.",
-      "language": "CSS",
-      "tags": [
-        "site",
-        "html",
-        "css"
-      ]
-    },
-    {
-      "name": "Jogo do Número Secreto",
-      "url": "https://github.com/guitobia/Jogo-do-N-mero-Secreto",
-      "description": "Jogo no navegador para adivinhar um número.",
+      "name": "BookWorm",
+      "url": "https://github.com/GiovaneGrandi/bookworm",
+      "description": "Leitura como hábito.",
       "language": "HTML",
       "tags": [
-        "jogo",
+        "leitura",
+        "typescript",
         "javascript"
       ]
     }

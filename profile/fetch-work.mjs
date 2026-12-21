@@ -69,6 +69,9 @@ do {
   cursor = d.search.pageInfo.hasNextPage ? d.search.pageInfo.endCursor : null;
 } while (cursor);
 
+// Issues abertas por você, privadas incluídas (a Action só enxerga as públicas)
+const { search: { issueCount: issues } } = await gql(`query($q:String!) { search(type: ISSUE, query: $q, first: 0) { issueCount } }`, { q: `type:issue author:${username}` });
+
 const worked = [...repos.values()]
   .map((r) => ({ ...r, contributions: r.commits + r.prs }))
   // O repo do perfil fica de fora: os scripts dele não são o seu trabalho
@@ -85,7 +88,7 @@ const sum = [...weight.values()].reduce((a, b) => a + b, 0) || 1;
 
 const out = {
   since,
-  totals: { commits: worked.reduce((s, r) => s + r.commits, 0), prs: worked.reduce((s, r) => s + r.prs, 0) },
+  totals: { commits: worked.reduce((s, r) => s + r.commits, 0), prs: worked.reduce((s, r) => s + r.prs, 0), issues },
   repos: worked.slice(0, 6).map((r) => ({
     name: r.private ? null : r.nameWithOwner,
     private: r.private,
