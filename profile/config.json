@@ -1,9 +1,5 @@
 {
   "username": "guitobia",
-  "name": "GUITOBIA",
-  "role": "Estudante de Engenharia de Software · Crawlers & RPA",
-  "location": "",
-  "photo": { "file": "avatar.jpg" },
   "about": [
     { "message": "Construindo crawlers e automações RPA", "date": "hoje" },
     { "message": "Cursando Engenharia de Software", "date": "este ano" },

@@ -1,6 +1,6 @@
 // Desenha cada cartão (claro e escuro) em profile/cards/ e escreve o README.md.
 // Lê profile/config.json e, se existir, profile/data/github.json (gerado por fetch.mjs).
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -14,13 +14,14 @@ const cfg = JSON.parse(await readFile(new URL('config.json', here), 'utf8'));
 const dataFile = new URL('data/github.json', here);
 const REAL = existsSync(dataFile);
 const data = REAL ? JSON.parse(await readFile(dataFile, 'utf8')) : sampleData();
+// Repos e linguagens do trabalho real (inclui privados, sem nome); gerado por fetch-work.mjs no seu computador
+const workFile = new URL('work.json', here);
+const WORK = existsSync(workFile) ? JSON.parse(await readFile(workFile, 'utf8')) : null;
 
+// Só tema escuro, com fundo preto, independente do tema do GitHub de quem visita
 const THEMES = {
-  light: { card: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', sub: '#7A5E5A',
-    sq: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
-    langs: ['#E1141A', '#9A0B10', '#F08A80', '#F7C6BF', '#7A5E5A'] },
-  dark: { card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B',
-    sq: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
+  dark: { card: '#000000', border: '#24161A', text: '#FBF3EC', sub: '#A98F8B',
+    sq: ['#1A0B0C', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
     langs: ['#FF5A5E', '#E1141A', '#9A1218', '#5A0D12', '#A98F8B'] },
 };
 const W = 1280, HALF = 630;
@@ -41,8 +42,6 @@ const KF = {
   flip: { f: loop('opacity:0;transform:scaleX(0)') },
   drop: { f: loop('opacity:0;transform:translateY(-90px)') },
   grow: { f: '0%{transform:scaleY(0)}22%{transform:none}86%{transform:none}93%,100%{transform:scaleY(0)}', base: 'transform-origin:top' },
-  rnd: { f: '0%{opacity:0}4%{opacity:1}26%{opacity:1}32%,100%{opacity:0}', base: 'opacity:0' },
-  name: { f: `0%,28%{${HIDE}}33%{${SHOW}}88%{${SHOW}}94%,100%{${HIDE}}` },
   late: { f: '0%,45%{opacity:0}50%{opacity:1}86%{opacity:1}93%,100%{opacity:0}' },
   lit: { f: `0%,22%{${HIDE}}25%{${SHOW}}86%{${SHOW}}93%,100%{${HIDE}}` },
 };
@@ -180,69 +179,7 @@ export function percents(sizes) {
   assert.deepEqual(percents([0, 0]), [0, 0]);
 }
 
-// ---------- fonte 5x7 do nome ----------
-const GLYPHS = {
-  A: '.###. #...# #...# ##### #...# #...# #...#', B: '####. #...# #...# ####. #...# #...# ####.',
-  C: '.#### #.... #.... #.... #.... #.... .####', D: '####. #...# #...# #...# #...# #...# ####.',
-  E: '##### #.... #.... ####. #.... #.... #####', F: '##### #.... #.... ####. #.... #.... #....',
-  G: '.#### #.... #.... #.### #...# #...# .###.', H: '#...# #...# #...# ##### #...# #...# #...#',
-  I: '##### ..#.. ..#.. ..#.. ..#.. ..#.. #####', J: '..### ...#. ...#. ...#. #..#. #..#. .##..',
-  K: '#...# #..#. #.#.. ##... #.#.. #..#. #...#', L: '#.... #.... #.... #.... #.... #.... #####',
-  M: '#...# ##.## #.#.# #.#.# #...# #...# #...#', N: '#...# ##..# #.#.# #..## #...# #...# #...#',
-  O: '.###. #...# #...# #...# #...# #...# .###.', P: '####. #...# #...# ####. #.... #.... #....',
-  Q: '.###. #...# #...# #...# #.#.# #..#. .##.#', R: '####. #...# #...# ####. #.#.. #..#. #...#',
-  S: '.#### #.... #.... .###. ....# ....# ####.', T: '##### ..#.. ..#.. ..#.. ..#.. ..#.. ..#..',
-  U: '#...# #...# #...# #...# #...# #...# .###.', V: '#...# #...# #...# #...# #...# .#.#. ..#..',
-  W: '#...# #...# #...# #.#.# #.#.# #.#.# .#.#.', X: '#...# #...# .#.#. ..#.. .#.#. #...# #...#',
-  Y: '#...# #...# .#.#. ..#.. ..#.. ..#.. ..#..', Z: '##### ....# ...#. ..#.. .#... #.... #####',
-  0: '.###. #...# #..## #.#.# ##..# #...# .###.', 1: '..#.. .##.. ..#.. ..#.. ..#.. ..#.. .###.',
-  2: '.###. #...# ....# ...#. ..#.. .#... #####', 3: '####. ....# ....# .###. ....# ....# ####.',
-  4: '#...# #...# #...# ##### ....# ....# ....#', 5: '##### #.... ####. ....# ....# #...# .###.',
-  6: '.###. #.... #.... ####. #...# #...# .###.', 7: '##### ....# ...#. ..#.. .#... .#... .#...',
-  8: '.###. #...# #...# .###. #...# #...# .###.', 9: '.###. #...# #...# .#### ....# ....# .###.',
-  ' ': '..... ..... ..... ..... ..... ..... .....', '-': '..... ..... ..... ##### ..... ..... .....',
-};
-
 // ---------- cartões ----------
-// A foto vai dentro do SVG (o GitHub não deixa o cartão carregar arquivos de fora)
-const PHOTO = (await readFile(new URL(cfg.photo.file, here))).toString('base64');
-
-function header(c) {
-  const t = c.t, H = 420;
-  // Foto original; uma grade 10x10 de quadrados da cor do cartão some em onda e revela a foto
-  let out = `<defs><clipPath id="ph"><rect x="40" y="40" width="340" height="340" rx="24"/></clipPath></defs>` +
-    `<g clip-path="url(#ph)"><image href="data:image/jpeg;base64,${PHOTO}" x="40" y="40" width="340" height="340" preserveAspectRatio="xMidYMid slice"/>`;
-  KF.cover ??= { f: '0%{opacity:1}6%{opacity:0}86%{opacity:0}93%,100%{opacity:1}', base: 'opacity:0' };
-  for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) out += `<rect x="${40 + x * 34}" y="${40 + y * 34}" width="34.5" height="34.5" fill="${t.card}"${c.a('cover', (x + y) * 0.07)}/>`;
-  out += `</g><rect x="40.5" y="40.5" width="339" height="339" rx="24" fill="none" stroke="${t.border}"/>`;
-  // Nome: grade que começa como um gráfico de contribuições aleatório
-  const letters = [...cfg.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase()].slice(0, 8).map((ch) => GLYPHS[ch] ?? GLYPHS[' ']);
-  const cols = letters.length * 6 - 1 + 4, rows = 11, x0 = 450;
-  const p = Math.min(15, Math.floor((W - x0 - 48) / cols)), cell = p - 3, y0 = 60;
-  const on = new Set();
-  letters.forEach((g, li) => g.split(' ').forEach((row, ry) => [...row].forEach((b, rx) => b === '#' && on.add(`${2 + li * 6 + rx},${2 + ry}`))));
-  const rand = rng(cfg.username);
-  let grid = '', noise = '', name = '';
-  for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) {
-    const X = x0 + x * p, Y = y0 + y * p;
-    grid += c.sq(X, Y, cell, t.sq[0], c.a('pop', x * 0.012 + y * 0.01));
-    const lv = rand() < 0.5 ? 1 + Math.floor(rand() * 4) : 0;
-    if (lv) noise += c.sq(X, Y, cell, t.sq[lv], c.a('rnd', x * 0.012));
-    if (on.has(`${x},${y}`)) name += c.sq(X, Y, cell, t.sq[3], c.a('name', x * 0.04));
-  }
-  const gw = cols * p, gh = rows * p;
-  const sweep = `<defs><linearGradient id="sw"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
-    `<clipPath id="nc"><rect x="${x0}" y="${y0}" width="${gw}" height="${gh}"/></clipPath></defs>` +
-    `<g clip-path="url(#nc)"><rect x="${x0 - 140}" y="${y0}" width="120" height="${gh}" fill="url(#sw)"${c.custom('sweep',
-      `0%,40%{opacity:0;transform:translateX(0)}43%,57%{opacity:1}60%,100%{opacity:0;transform:translateX(${gw + 160}px)}`, 'opacity:0')}/></g>`;
-  const role = cfg.role, size = Math.min(26, (W - x0 - 48) / (role.length * 0.6));
-  const sub = [cfg.location, `github.com/${cfg.username}`].filter(Boolean).join(' · ');
-  out += grid + noise + name + sweep +
-    `<g${c.a('fade', 0.6)}>${c.text(x0, y0 + gh + 58, role, { size: r(size), weight: 700 })}</g>` +
-    `<g${c.a('fade', 0.9)}>${c.text(x0, y0 + gh + 96, sub, { size: 20, fill: t.sub })}</g>`;
-  return [W, H, out];
-}
-
 function about(c) {
   const t = c.t, items = cfg.about, H = 110 + items.length * 58 + 10;
   let out = c.sq(40, 30, 14, t.sq[2]) + c.sq(60, 30, 14, t.sq[3]) + c.sq(80, 30, 14, t.sq[4]) +
@@ -279,7 +216,9 @@ function stack(c) {
 
 function stats(c) {
   const t = c.t, H = 360, base = 288;
-  const items = [['commits', data.commits], ['PRs', data.prs], ['issues', data.issues], ['estrelas', data.stars], ['repos', data.repos]];
+  // Commits: a API pública não vê os privados; o work.json (gerado com seu token) vê
+  const commits = Math.max(data.commits, WORK?.totals?.commits ?? 0);
+  const items = [['commits', commits], ['PRs', data.prs], ['issues', data.issues], ['estrelas', data.stars], ['repos', data.repos]];
   let out = c.title('~/stats') + c.sampleLabel(HALF);
   items.forEach(([label, n], i) => {
     // Escala log: números pequenos ainda viram pelo menos um bloco
@@ -298,13 +237,14 @@ function stats(c) {
 }
 
 function languages(c) {
-  const t = c.t, H = 360, langs = data.languages ?? [];
+  const t = c.t, H = 360;
+  const langs = WORK ? WORK.languages.map((l) => ({ name: l.name, size: l.share })) : data.languages ?? [];
   const top = langs.slice(0, 5);
   if (langs.length > 5) top[4] = { name: 'Outras', size: langs.slice(4).reduce((s, l) => s + l.size, 0) };
   const pct = percents(top.map((l) => l.size));
   if (top.length) assert.equal(pct.reduce((a, b) => a + b, 0), 100);
   const colors = []; pct.forEach((p, i) => { for (let k = 0; k < p; k++) colors.push(t.langs[i]); });
-  let out = c.title('~/linguagens') + c.sampleLabel(HALF);
+  let out = c.title(WORK ? '~/linguagens · 12 meses' : '~/linguagens') + (WORK ? '' : c.sampleLabel(HALF));
   for (let i = 0; i < 100; i++) {
     const x = 40 + (i % 10) * 24, y = 80 + Math.floor(i / 10) * 24;
     out += c.sq(x, y, 20, t.sq[0]);
@@ -317,6 +257,22 @@ function languages(c) {
   });
   if (!top.length) out += c.text(320, 104, 'sem dados ainda', { size: 18, fill: t.sub });
   return [HALF, H, out];
+}
+
+// Repos onde você mais trabalhou (commits + PRs em 12 meses); privados aparecem sem nome
+function worked(c) {
+  const t = c.t, repos = WORK.repos, H = 100 + repos.length * 50 + 10;
+  const max = Math.max(...repos.map((r) => r.contributions), 1);
+  let out = c.title('~/repos  $ git shortlog -sn --all');
+  repos.forEach((r, i) => {
+    const y = 100 + i * 50, d = 0.2 + i * 0.3, n = Math.max(1, Math.round((r.contributions / max) * 28));
+    out += `<g${c.a('slide', d)}>` +
+      c.text(40, y + 6, r.name ?? 'repositório privado', { size: 20, weight: 700, fill: r.private ? t.sub : t.text }) +
+      c.text(470, y + 6, r.language, { size: 16, fill: t.sub }) + '</g>';
+    for (let k = 0; k < n; k++) out += c.sq(640 + k * 18, y - 8, 14, t.sq[Math.min(4, 1 + Math.floor((k / 28) * 4))], c.a('pop', d + k * 0.03));
+    out += `<g${c.a('fade', d + n * 0.03)}>` + c.text(W - 40, y + 6, `${r.contributions}`, { size: 20, weight: 700, fill: t.sq[3], anchor: 'end' }) + '</g>';
+  });
+  return [W, H, out];
 }
 
 function streak(c) {
@@ -412,11 +368,11 @@ function sampleData() {
 
 // ---------- montagem ----------
 const cards = [
-  { id: 'header', draw: header, alt: `${cfg.name}: ${cfg.role}`, cycle: 14 },
   { id: 'about', draw: about, alt: 'Sobre mim em formato git log: ' + cfg.about.map((a) => a.message).join('; ') },
+  ...(WORK?.repos.length ? [{ id: 'repos', draw: worked, alt: 'Repositórios onde mais trabalho: ' + WORK.repos.map((r) => `${r.name ?? 'privado'} (${r.language}, ${r.contributions})`).join('; ') }] : []),
   { id: 'stack', draw: stack, alt: 'Stack: ' + cfg.stack.map((s) => s.name).join(', ') },
-  { id: 'stats', draw: stats, alt: `Stats: ${data.commits} commits, ${data.prs} PRs, ${data.issues} issues, ${data.stars} estrelas, ${data.repos} repos`, half: true },
-  { id: 'languages', draw: languages, alt: 'Linguagens: ' + (data.languages ?? []).slice(0, 5).map((l) => l.name).join(', '), half: true },
+  { id: 'stats', draw: stats, alt: `Stats: ${Math.max(data.commits, WORK?.totals?.commits ?? 0)} commits, ${data.prs} PRs, ${data.issues} issues, ${data.stars} estrelas, ${data.repos} repos`, half: true },
+  { id: 'languages', draw: languages, alt: 'Linguagens: ' + (WORK?.languages ?? data.languages ?? []).slice(0, 5).map((l) => l.name).join(', '), half: true },
   { id: 'streak', draw: streak, alt: `${data.totalContributions} contribuições no último ano`, cycle: 14 },
   { id: 'projects', draw: projectsTitle, alt: 'Projetos' },
   ...cfg.projects.map((p, i) => ({ id: `project-${i + 1}`, draw: project(p), alt: `${p.name}: ${p.description}`, href: p.url, half: true })),
@@ -425,19 +381,18 @@ const cards = [
 ];
 
 const cardsDir = new URL('cards/', here);
+await rm(cardsDir, { recursive: true, force: true }); // some com cartões de projetos/links removidos do config
 await mkdir(cardsDir, { recursive: true });
 for (const card of cards) {
-  for (const theme of ['light', 'dark']) {
-    const c = new Card(theme, card.cycle);
-    const [w, h, body] = card.draw(c);
-    const svg = await wrap(c, w, h, body);
-    await sharp(Buffer.from(svg)).metadata(); // falha aqui se o SVG for inválido
-    await writeFile(new URL(`${card.id}-${theme}.svg`, cardsDir), svg);
-  }
+  const c = new Card('dark', card.cycle);
+  const [w, h, body] = card.draw(c);
+  const svg = await wrap(c, w, h, body);
+  await sharp(Buffer.from(svg)).metadata(); // falha aqui se o SVG for inválido
+  await writeFile(new URL(`${card.id}.svg`, cardsDir), svg);
 }
 
 const pic = (c, width) => {
-  const p = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${c.id}-dark.svg"><img src="profile/cards/${c.id}-light.svg" width="${width}" alt="${esc(c.alt)}"></picture>`;
+  const p = `<img src="profile/cards/${c.id}.svg" width="${width}" alt="${esc(c.alt)}">`;
   return c.href ? `<a href="${c.href}">${p}</a>` : p;
 };
 const rows = [];
@@ -455,4 +410,4 @@ for (let i = 0; i < cards.length; i++) {
 const readme = `<!-- Gerado por profile/render.mjs: edite profile/config.json, não este arquivo. -->\n` +
   rows.map((row) => `<p align="center">\n${row}\n</p>`).join('\n\n') + '\n';
 await writeFile(new URL('README.md', root), readme);
-console.log(`${cards.length * 2} cartões em profile/cards/ e README.md escritos${REAL ? '' : ' (dados de exemplo)'}.`);
+console.log(`${cards.length} cartões em profile/cards/ e README.md escritos${REAL ? '' : ' (dados de exemplo)'}.`);

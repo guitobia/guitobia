@@ -1,0 +1,111 @@
+{
+  "since": "2025-12-17",
+  "totals": {
+    "commits": 19,
+    "prs": 19
+  },
+  "repos": [
+    {
+      "name": null,
+      "private": true,
+      "language": "Python",
+      "contributions": 20
+    },
+    {
+      "name": null,
+      "private": true,
+      "language": "PHP",
+      "contributions": 11
+    },
+    {
+      "name": "GiovaneGrandi/bookworm",
+      "private": false,
+      "language": "HTML",
+      "contributions": 2
+    },
+    {
+      "name": null,
+      "private": true,
+      "language": "PHP",
+      "contributions": 2
+    },
+    {
+      "name": null,
+      "private": true,
+      "language": "TypeScript",
+      "contributions": 2
+    },
+    {
+      "name": null,
+      "private": true,
+      "language": "HTML",
+      "contributions": 1
+    }
+  ],
+  "languages": [
+    {
+      "name": "Python",
+      "share": 0.496
+    },
+    {
+      "name": "PHP",
+      "share": 0.3185
+    },
+    {
+      "name": "TypeScript",
+      "share": 0.0883
+    },
+    {
+      "name": "HTML",
+      "share": 0.072
+    },
+    {
+      "name": "CSS",
+      "share": 0.017
+    },
+    {
+      "name": "JavaScript",
+      "share": 0.0063
+    },
+    {
+      "name": "Shell",
+      "share": 0.0009
+    },
+    {
+      "name": "Hack",
+      "share": 0.0004
+    },
+    {
+      "name": "Dockerfile",
+      "share": 0.0002
+    },
+    {
+      "name": "Perl",
+      "share": 0.0001
+    },
+    {
+      "name": "SCSS",
+      "share": 0.0001
+    },
+    {
+      "name": "PLSQL",
+      "share": 0.0001
+    },
+    {
+      "name": "Batchfile",
+      "share": 0.0001
+    },
+    {
+      "name": "Vue",
+      "share": 0.0001
+    },
+    {
+      "name": "Blade",
+      "share": 0
+    },
+    {
+      "name": "Gherkin",
+      "share": 0
+    }
+  ]
+}
