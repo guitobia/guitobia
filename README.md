@@ -12,12 +12,12 @@
 </p>
 
 <p align="center">
-<img src="profile/cards/stats.svg" width="49%" alt="Números: 19 commits, 20 PRs, 21 issues, 0 estrelas, 3 repos">
+<img src="profile/cards/stats.svg" width="49%" alt="Números: 19 commits, 1 PRs, 0 issues, 0 estrelas, 3 repos">
 <img src="profile/cards/languages.svg" width="49%" alt="Linguagens: Python, PHP, TypeScript, HTML, CSS">
 </p>
 
 <p align="center">
-<img src="profile/cards/streak.svg" width="100%" alt="74 contribuições no último ano">
+<img src="profile/cards/streak.svg" width="100%" alt="76 contribuições no último ano">
 </p>
 
 <p align="center">
