@@ -1,9 +1,5 @@
 <!-- Gerado por profile/render.mjs: edite profile/config.json, não este arquivo. -->
 <p align="center">
-<img src="profile/cards/about.svg" width="100%" alt="Sobre mim: Construindo crawlers e automações RPA; Cursando Engenharia de Software; Publiquei o site CasasArq; Primeiro commit no GitHub">
-</p>
-
-<p align="center">
 <img src="profile/cards/repos.svg" width="100%" alt="Onde mais trabalho: privado (Python, 20); privado (PHP, 11); GiovaneGrandi/bookworm (HTML, 2); privado (PHP, 2); privado (TypeScript, 2); privado (HTML, 1)">
 </p>
 
@@ -12,12 +8,12 @@
 </p>
 
 <p align="center">
-<img src="profile/cards/stats.svg" width="49%" alt="Números: 19 commits, 1 PRs, 0 issues, 0 estrelas, 3 repos">
+<img src="profile/cards/stats.svg" width="49%" alt="Números: 19 commits, 20 PRs, 21 issues, 0 estrelas, 3 repos">
 <img src="profile/cards/languages.svg" width="49%" alt="Linguagens: Python, PHP, TypeScript, HTML, CSS">
 </p>
 
 <p align="center">
-<img src="profile/cards/streak.svg" width="100%" alt="76 contribuições no último ano">
+<img src="profile/cards/streak.svg" width="100%" alt="74 contribuições no último ano">
 </p>
 
 <p align="center">

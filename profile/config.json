@@ -1,24 +1,54 @@
 {
   "username": "guitobia",
-  "about": [
-    { "message": "Construindo crawlers e automações RPA", "date": "hoje" },
-    { "message": "Cursando Engenharia de Software", "date": "este ano" },
-    { "message": "Publiquei o site CasasArq", "date": "jul 2025" },
-    { "message": "Primeiro commit no GitHub", "date": "abr 2025" }
-  ],
   "stack": [
-    { "name": "Python", "icon": "python" },
-    { "name": "TypeScript", "icon": "typescript" },
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "Java", "icon": "openjdk" },
-    { "name": "PHP", "icon": "php" },
-    { "name": "MySQL", "icon": "mysql" },
-    { "name": "AWS", "icon": "cloud" },
-    { "name": "Selenium", "icon": "selenium" },
-    { "name": "HTML", "icon": "html5" },
-    { "name": "CSS", "icon": "css" },
-    { "name": "Git", "icon": "git" },
-    { "name": "GitHub", "icon": "github" }
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "Java",
+      "icon": "openjdk"
+    },
+    {
+      "name": "PHP",
+      "icon": "php"
+    },
+    {
+      "name": "MySQL",
+      "icon": "mysql"
+    },
+    {
+      "name": "AWS",
+      "icon": "cloud"
+    },
+    {
+      "name": "Selenium",
+      "icon": "selenium"
+    },
+    {
+      "name": "HTML",
+      "icon": "html5"
+    },
+    {
+      "name": "CSS",
+      "icon": "css"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
+    },
+    {
+      "name": "GitHub",
+      "icon": "github"
+    }
   ],
   "projects": [
     {
@@ -26,17 +56,28 @@
       "url": "https://github.com/guitobia/-sCasasArq-ACA-",
       "description": "Site de arquitetura feito com HTML e CSS.",
       "language": "CSS",
-      "tags": ["site", "html", "css"]
+      "tags": [
+        "site",
+        "html",
+        "css"
+      ]
     },
     {
       "name": "Jogo do Número Secreto",
       "url": "https://github.com/guitobia/Jogo-do-N-mero-Secreto",
       "description": "Jogo no navegador para adivinhar um número.",
       "language": "HTML",
-      "tags": ["jogo", "javascript"]
+      "tags": [
+        "jogo",
+        "javascript"
+      ]
     }
   ],
   "links": [
-    { "label": "GitHub", "url": "https://github.com/guitobia", "icon": "github" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/guitobia",
+      "icon": "github"
+    }
   ]
 }

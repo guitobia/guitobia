@@ -193,25 +193,11 @@ export function percents(sizes) {
 }
 
 // ---------- cartões ----------
-function about(c) {
-  const items = cfg.about, top = 156, step = 58, H = top + (items.length - 1) * step + 52;
-  let out = c.head(W, 1, 'Sobre mim');
-  if (items.length > 1) out += `<rect x="51" y="${top}" width="2" height="${(items.length - 1) * step}" fill="${T.rule}"${c.a('grow', 0.3)}/>`;
-  items.forEach((it, i) => {
-    const y = top + i * step, d = 0.4 + i * 0.45;
-    out += c.dot(44, y - 8, 16, i === 0 ? ACCENT : T.dots[1], c.a('pop', d));
-    out += `<g${c.a('slide', d)}>` +
-      c.text(84, y + 8, it.message, { font: 'serif', size: 24, italic: i === 0 }) +
-      c.text(W - 40, y + 7, it.date, { size: 14, fill: T.sub, anchor: 'end' }) + '</g>';
-  });
-  return [W, H, out];
-}
-
 // Repos onde você mais trabalhou (commits + PRs em 12 meses); privados aparecem sem nome
 function worked(c) {
   const repos = WORK.repos, top = 156, H = top + repos.length * 52 - 10;
   const max = Math.max(...repos.map((x) => x.contributions), 1);
-  let out = c.head(W, 2, 'Onde mais trabalho', 'commits e PRs · últimos 12 meses');
+  let out = c.head(W, 1, 'Onde mais trabalho', 'commits e PRs · últimos 12 meses');
   repos.forEach((x, i) => {
     const y = top + i * 52, d = 0.3 + i * 0.3, n = Math.max(1, Math.round((x.contributions / max) * 26));
     out += `<g${c.a('slide', d)}>` +
@@ -228,7 +214,7 @@ function worked(c) {
 function stack(c) {
   const items = cfg.stack, tile = 136, gap = 16, rows = Math.ceil(items.length / 8), top = 136;
   const H = top + rows * (tile + gap) - gap + 40;
-  let out = c.head(W, 3, 'Ferramentas');
+  let out = c.head(W, 2, 'Ferramentas');
   items.forEach((it, i) => {
     const row = Math.floor(i / 8), inRow = Math.min(8, items.length - row * 8);
     const x = 40 + (8 - inRow) * (tile + gap) / 2 + (i % 8) * (tile + gap), y = top + row * (tile + gap);
@@ -245,7 +231,7 @@ function stats(c) {
   // Commits: a API pública não vê os privados; o work.json (gerado com seu token) vê
   const commits = Math.max(data.commits, WORK?.totals?.commits ?? 0);
   const items = [['commits', commits], ['PRs', data.prs], ['issues', data.issues], ['estrelas', data.stars], ['repos', data.repos]];
-  let out = c.head(HALF, 4, 'Números') + c.sampleLabel(HALF);
+  let out = c.head(HALF, 3, 'Números') + c.sampleLabel(HALF);
   items.forEach(([label, n], i) => {
     // Escala log: números pequenos ainda viram pelo menos uma fileira
     const rows = n > 0 ? Math.min(7, 1 + Math.round(Math.log2(n))) : 0;
@@ -269,7 +255,7 @@ function languages(c) {
   const pct = percents(top.map((l) => l.size));
   if (top.length) assert.equal(pct.reduce((a, b) => a + b, 0), 100);
   const colors = []; pct.forEach((p, i) => { for (let k = 0; k < p; k++) colors.push(T.langs[i]); });
-  let out = c.head(HALF, 5, 'Linguagens', WORK ? '12 meses' : '') + (WORK ? '' : c.sampleLabel(HALF));
+  let out = c.head(HALF, 4, 'Linguagens', WORK ? '12 meses' : '') + (WORK ? '' : c.sampleLabel(HALF));
   for (let i = 0; i < 100; i++) {
     const x = 40 + (i % 10) * 24, y = 132 + Math.floor(i / 10) * 24;
     out += c.dot(x, y, 20, T.dots[0]);
@@ -292,7 +278,7 @@ function streak(c) {
   // Gráfico na largura toda do cartão; os números ficam numa linha acima dele
   const weeks = Math.max(1, Math.ceil((cal.length + startDow) / 7));
   const P = Math.min(22, (W - 80) / weeks), S = r(P * 0.78), x0 = 40, y0 = 268, H = y0 + 7 * P + 62;
-  let out = c.head(W, 6, 'Contribuições', 'último ano') + c.sampleLabel(W), months = '', lastW = -9, lastM = -1;
+  let out = c.head(W, 5, 'Contribuições', 'último ano') + c.sampleLabel(W), months = '', lastW = -9, lastM = -1;
   cal.forEach((d, i) => {
     const [w, dow] = pos(i), m = new Date(d.date + 'T00:00:00Z').getUTCMonth();
     if (dow === 0 && m !== lastM && w - lastW >= 3) { months += c.text(x0 + w * P, y0 - 14, MONTHS[m], { size: 13, fill: T.sub }); lastM = m; lastW = w; }
@@ -320,7 +306,7 @@ function streak(c) {
 }
 
 function projectsTitle(c) {
-  return [W, 128, c.head(W, 7, 'Projetos', `${cfg.projects.length} públicos`)];
+  return [W, 128, c.head(W, 6, 'Projetos', `${cfg.projects.length} públicos`)];
 }
 
 function project(p) {
@@ -370,7 +356,6 @@ function sampleData() {
 
 // ---------- montagem ----------
 const cards = [
-  { id: 'about', draw: about, alt: 'Sobre mim: ' + cfg.about.map((a) => a.message).join('; ') },
   ...(WORK?.repos.length ? [{ id: 'repos', draw: worked, alt: 'Onde mais trabalho: ' + WORK.repos.map((x) => `${x.name ?? 'privado'} (${x.language}, ${x.contributions})`).join('; ') }] : []),
   { id: 'stack', draw: stack, alt: 'Ferramentas: ' + cfg.stack.map((s) => s.name).join(', ') },
   { id: 'stats', draw: stats, alt: `Números: ${Math.max(data.commits, WORK?.totals?.commits ?? 0)} commits, ${data.prs} PRs, ${data.issues} issues, ${data.stars} estrelas, ${data.repos} repos`, half: true },
