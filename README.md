@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<img src="profile/cards/streak.svg" width="100%" alt="107 contribuições no último ano">
+<img src="profile/cards/streak.svg" width="100%" alt="109 contribuições no último ano">
 </p>
 
 <p align="center">
