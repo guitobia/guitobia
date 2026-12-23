@@ -1,6 +1,6 @@
 <!-- Gerado por profile/render.mjs: edite profile/config.json, não este arquivo. -->
 <p align="center">
-<img src="profile/cards/repos.svg" width="100%" alt="Onde mais trabalho: privado (Python, 23); privado (PHP, 11); GiovaneGrandi/bookworm (HTML, 2); privado (PHP, 2); privado (TypeScript, 2); privado (HTML, 1)">
+<img src="profile/cards/repos.svg" width="100%" alt="Onde mais trabalho: privado (Python, 26); privado (PHP, 12); privado (PHP, 3); privado (TypeScript, 3); GiovaneGrandi/bookworm (HTML, 2); privado (HTML, 1)">
 </p>
 
 <p align="center">
@@ -8,12 +8,12 @@
 </p>
 
 <p align="center">
-<img src="profile/cards/stats.svg" width="49%" alt="Números: 20 commits, 21 PRs, 22 issues, 0 estrelas, 3 repos">
+<img src="profile/cards/stats.svg" width="49%" alt="Números: 21 commits, 26 PRs, 25 issues, 0 estrelas, 3 repos">
 <img src="profile/cards/languages.svg" width="49%" alt="Linguagens: Python, PHP, TypeScript, HTML, CSS">
 </p>
 
 <p align="center">
-<img src="profile/cards/streak.svg" width="100%" alt="104 contribuições no último ano">
+<img src="profile/cards/streak.svg" width="100%" alt="106 contribuições no último ano">
 </p>
 
 <p align="center">

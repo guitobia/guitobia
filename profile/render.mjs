@@ -41,13 +41,15 @@ const FONTS = {
 // ---------- animação ----------
 const HIDE = 'opacity:0;transform:scale(.2)', SHOW = 'opacity:1;transform:none';
 const loop = (from) => `0%{${from}}6%{${SHOW}}86%{${SHOW}}93%,100%{${from}}`;
+// Igual ao loop, com duas ondas no meio do ciclo para o cartão não ficar parado
+const wave = (from, peak) => `0%{${from}}6%,34%{${SHOW}}38%{transform:${peak}}42%,62%{${SHOW}}66%{transform:${peak}}70%,86%{${SHOW}}93%,100%{${from}}`;
 const KF = {
-  pop: { f: loop(HIDE) },
+  pop: { f: wave(HIDE, 'scale(1.25)') },
   fade: { f: loop('opacity:0;transform:none') },
   slide: { f: loop('opacity:0;transform:translateX(-24px)') },
   rise: { f: loop('opacity:0;transform:translateY(14px)') },
-  flip: { f: loop('opacity:0;transform:scaleX(0)') },
-  drop: { f: loop('opacity:0;transform:translateY(-90px)') },
+  flip: { f: wave('opacity:0;transform:scaleX(0)', 'scale(1.07)') },
+  drop: { f: wave('opacity:0;transform:translateY(-90px)', 'translateY(-10px)') },
   grow: { f: '0%{transform:scaleY(0)}22%{transform:none}86%{transform:none}93%,100%{transform:scaleY(0)}', base: 'transform-origin:top' },
   rule: { f: '0%{transform:scaleX(0)}12%{transform:none}86%{transform:none}93%,100%{transform:scaleX(0)}', base: 'transform-origin:left' },
   late: { f: '0%,45%{opacity:0}50%{opacity:1}86%{opacity:1}93%,100%{opacity:0}' },
@@ -108,11 +110,13 @@ async function wrap(c, w, h, body) {
         `font-weight:${parseInt(face)};font-style:${face.endsWith('i') ? 'italic' : 'normal'}}`);
     }
   }
+  for (const n of ['pop', 'fade']) c.kf.set(n, KF[n]); // usadas no lugar de drop/slide/rise com movimento reduzido
   const kf = [...c.kf].map(([n, { f, base = '' }]) =>
     `@keyframes k-${n}{${f}}.a-${n}{animation:k-${n} ${c.cycle}s cubic-bezier(.2,.7,.3,1) infinite backwards;${base}}`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
     `<style>${faces.join('')}[class^="a-"]{transform-box:fill-box;transform-origin:center}${kf}` +
-    `@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>` +
+    // "Reduzir movimento" ligado: a montagem continua, mas no lugar; nada cai nem desliza pela tela
+    `@media (prefers-reduced-motion:reduce){.a-drop{animation-name:k-pop}.a-slide,.a-rise{animation-name:k-fade}}</style>` +
     `<rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="22" fill="${T.card}" stroke="${T.border}" stroke-width="1.5"/>${body}</svg>`;
 }
 
@@ -284,15 +288,16 @@ function streak(c) {
   cal.forEach((d, i) => {
     const [w, dow] = pos(i), m = new Date(d.date + 'T00:00:00Z').getUTCMonth();
     if (dow === 0 && m !== lastM && w - lastW >= 3) { months += c.text(x0 + w * P, y0 - 14, MONTHS[m], { size: 13, fill: T.sub }); lastM = m; lastW = w; }
-    out += c.dot(x0 + w * P, y0 + dow * P, S, T.dots[d.level], c.a('pop', 0.3 + w * 0.02));
+    out += c.dot(x0 + w * P, y0 + dow * P, S, T.dots[d.level], c.a('pop', 0.3 + w * 0.04));
   });
-  // A maior sequência acende um dia por vez
+  // A maior sequência ganha um anel, um dia por vez; a cor do dia continua a real
   const step = longest.len ? Math.min(0.15, 4 / longest.len) : 0;
   for (let i = longest.from ?? 0, k = 0; longest.len && i <= longest.to; i++, k++) {
     const [w, dow] = pos(i);
-    out += c.dot(x0 + w * P - 2, y0 + dow * P - 2, S + 4, T.dots[4], c.a('lit', k * step));
+    out += c.dot(x0 + w * P - 2, y0 + dow * P - 2, S + 4, 'none', ` stroke="${T.text}" stroke-width="2"${c.a('lit', k * step)}`);
   }
   const ly = y0 + 7 * P + 26;
+  if (longest.len) out += c.dot(x0, ly - 10, 14, 'none', ` stroke="${T.text}" stroke-width="2"`) + c.text(x0 + 24, ly + 4, 'maior sequência', { size: 13, fill: T.sub });
   out += months + c.text(W - 40 - 5 * 20 - 52, ly + 4, 'menos', { size: 13, fill: T.sub, anchor: 'end' }) +
     T.dots.map((s, i) => c.dot(W - 40 - 5 * 20 - 40 + i * 20, ly - 10, 14, s)).join('') +
     c.text(W - 40, ly + 4, 'mais', { size: 13, fill: T.sub, anchor: 'end' });

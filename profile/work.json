@@ -1,39 +1,39 @@
 {
-  "since": "2025-12-21",
+  "since": "2025-12-23",
   "totals": {
-    "commits": 20,
-    "prs": 21,
-    "issues": 22
+    "commits": 21,
+    "prs": 26,
+    "issues": 25
   },
   "repos": [
     {
       "name": null,
       "private": true,
       "language": "Python",
-      "contributions": 23
+      "contributions": 26
     },
     {
       "name": null,
       "private": true,
       "language": "PHP",
-      "contributions": 11
-    },
-    {
-      "name": "GiovaneGrandi/bookworm",
-      "private": false,
-      "language": "HTML",
-      "contributions": 2
+      "contributions": 12
     },
     {
       "name": null,
       "private": true,
       "language": "PHP",
-      "contributions": 2
+      "contributions": 3
     },
     {
       "name": null,
       "private": true,
       "language": "TypeScript",
+      "contributions": 3
+    },
+    {
+      "name": "GiovaneGrandi/bookworm",
+      "private": false,
+      "language": "HTML",
       "contributions": 2
     },
     {
@@ -46,31 +46,31 @@
   "languages": [
     {
       "name": "Python",
-      "share": 0.5289
+      "share": 0.5219
     },
     {
       "name": "PHP",
-      "share": 0.2952
+      "share": 0.2982
     },
     {
       "name": "TypeScript",
-      "share": 0.085
+      "share": 0.0979
     },
     {
       "name": "HTML",
-      "share": 0.0668
+      "share": 0.0596
     },
     {
       "name": "CSS",
-      "share": 0.0164
+      "share": 0.015
     },
     {
       "name": "JavaScript",
-      "share": 0.0058
+      "share": 0.0055
     },
     {
       "name": "Shell",
-      "share": 0.0009
+      "share": 0.0008
     },
     {
       "name": "Hack",
@@ -89,7 +89,7 @@
       "share": 0.0001
     },
     {
-      "name": "PLSQL",
+      "name": "Vue",
       "share": 0.0001
     },
     {
@@ -97,8 +97,8 @@
       "share": 0.0001
     },
     {
-      "name": "Vue",
-      "share": 0.0001
+      "name": "PLSQL",
+      "share": 0
     },
     {
       "name": "Blade",
